@@ -1,0 +1,4 @@
+# The deployed model was trained with Python 3.9.25, numpy 2.0.2 and torch 2.8.0.
+numpy>=2.0
+scipy>=1.10
+torch>=2.0
