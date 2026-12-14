@@ -21,7 +21,7 @@ subroutine returns.
 | `train_rno.py` | Data generation, training with the definiteness penalty, evaluation |
 | `export_umat.py` | Writes `rno_weights.bin` and `rno_umat.f` from a trained model |
 | `notched_bar.py` | Writes the notched-bar input decks |
-| `model/` | The deployed model (penalty weight 10, seed 5): `model_best.pt` and `RUN.json` |
+| `model/` | The deployed model (penalty weight 10): `model_best.pt` and `RUN.json` |
 | `umat/` | `rno_umat.f` and `rno_weights.bin` exported from `model/`, and `lc_umat.f`, the LC reference UMAT |
 | `example/` | `notched_rno.inp` and `notched_lc.inp` |
 
@@ -94,10 +94,10 @@ computation.
 ```
 python train_rno.py --generate --data-root runs/data --workers 8
 python train_rno.py --check-reference --data-root runs/data
-python train_rno.py --train --data-root runs/data --out runs/pd10_seed5 \
+python train_rno.py --train --data-root runs/data --out runs/pd10 \
     --lambda-pd 10 --seed 5 --epochs 3500
-python export_umat.py --run runs/pd10_seed5 --out runs/pd10_seed5/umat
-python notched_bar.py --run runs/pd10_seed5 --out runs/pd10_seed5/example
+python export_umat.py --run runs/pd10 --out runs/pd10/umat
+python notched_bar.py --run runs/pd10 --out runs/pd10/example
 ```
 
 The first command generates 6,000 trajectories (1,500 per control mode, split
