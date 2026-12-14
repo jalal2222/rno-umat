@@ -1,0 +1,226 @@
+{
+  "cfg": {
+    "n_train_per_mode": 1200,
+    "n_val_per_mode": 150,
+    "n_test_per_mode": 150,
+    "n_ref": 100,
+    "eps_max": 0.02,
+    "seg_range": [
+      2,
+      10
+    ],
+    "smooth_sigma": 1.0,
+    "noise_frac": 0.0,
+    "m": 32,
+    "pct": 95.0,
+    "data_seed": 0,
+    "k": 12,
+    "n_layers": 3,
+    "n_neurons": 256,
+    "loss": "mse",
+    "n_epochs": 3500,
+    "lr": 0.0005,
+    "batch_size": 32,
+    "clip_grad": 1.0,
+    "sched_patience": 40,
+    "sched_factor": 0.5,
+    "min_lr": 1e-05,
+    "early_stop_patience": 120,
+    "seed": 5,
+    "lambda_PD": 10.0,
+    "pd_kappa": 1000.0,
+    "pd_eps_MPa": null,
+    "pd_lambda_ref_MPa": 395000.0,
+    "n_pd": 8,
+    "pd_sample": "random",
+    "t_min": 1,
+    "zero_tol_MPa": 0.05,
+    "log_every": 25,
+    "out_dir": "runs/pd10_seed5",
+    "data_root": "runs/data",
+    "device": "cuda",
+    "store_state": false
+  },
+  "norms": {
+    "eps_norm": 0.020477260274001978,
+    "E_norm": 389.75830078125,
+    "pct": 95.0,
+    "n_train": 4800,
+    "m": 32,
+    "metric": "eps: (1,1,1,1/2,1/2,1/2) engineering Voigt; E_norm: pct of |sigma_c|",
+    "tau": 5.253835577832823e-05
+  },
+  "n_params": 277522,
+  "pd": {
+    "eps_PD_MPa": 395.0,
+    "lambda_ref_MPa": 395000.0,
+    "kappa": 1000.0,
+    "all": {
+      "n": 19800,
+      "frac_neg": 0.0016161616161616162,
+      "frac_below_eps": 0.0033333333333333335,
+      "min_MPa": -1034.4188232421875,
+      "p1_MPa": 997.0155029296875,
+      "median_MPa": 5625.21826171875,
+      "rms_violation_MPa": 32.704750061035156
+    },
+    "elastic": {
+      "n": 939,
+      "frac_neg": 0.0,
+      "frac_below_eps": 0.0,
+      "min_MPa": 6007.68994140625,
+      "p1_MPa": 9105.341796875,
+      "median_MPa": 56475.3125,
+      "rms_violation_MPa": 0.0
+    },
+    "plastic": {
+      "n": 18861,
+      "frac_neg": 0.0016966226605164094,
+      "frac_below_eps": 0.0034992842373150947,
+      "min_MPa": -1034.4188232421875,
+      "p1_MPa": 973.4276123046875,
+      "median_MPa": 5406.42138671875,
+      "rms_violation_MPa": 33.508968353271484
+    },
+    "elastic_anchor": {
+      "lambda_max_MPa": 381732.0625,
+      "lambda_min_MPa": 70236.859375,
+      "lambda_ref_rel_err": -0.033589720726013184
+    }
+  },
+  "eps_PD_MPa": 395.0,
+  "best_epoch": 3488,
+  "val_best": 9.3844364528195e-06,
+  "epochs_run": 3500,
+  "early_stopped_at": null,
+  "wall_s": 38683.6,
+  "median_epoch_s": 10.824789047241211,
+  "results": {
+    "test": {
+      "t_min": 1,
+      "rmse_MPa": 1.2031482458114624,
+      "mae_MPa": 0.7692205309867859,
+      "max_abs_MPa": 24.88878059387207,
+      "rel_l2": 0.010435369797050953,
+      "rmse_per_comp_MPa": {
+        "s11": 1.3506630659103394,
+        "s22": 1.390694499015808,
+        "s33": 1.3763043880462646,
+        "s12": 0.9710404276847839,
+        "s13": 1.016524314880371,
+        "s23": 1.0279179811477661
+      },
+      "rmse_per_mode_MPa": {
+        "bulk": 1.7353383302688599,
+        "uniaxial": 0.6140859723091125,
+        "biaxial": 1.0494734048843384,
+        "surface_shear": 1.140336275100708
+      },
+      "held_zero": {
+        "frac_entries": 0.5416666666666666,
+        "rmse_MPa": 0.7539761066436768,
+        "max_abs_pred_MPa": 24.88878059387207,
+        "rmse_free_MPa": 1.5768592357635498
+      }
+    },
+    "val": {
+      "t_min": 1,
+      "rmse_MPa": 1.1999897956848145,
+      "mae_MPa": 0.7601534724235535,
+      "max_abs_MPa": 21.94879150390625,
+      "rel_l2": 0.010366270318627357,
+      "rmse_per_comp_MPa": {
+        "s11": 1.364526629447937,
+        "s22": 1.39296555519104,
+        "s33": 1.324849247932434,
+        "s12": 0.9878790378570557,
+        "s13": 1.018591284751892,
+        "s23": 1.0338801145553589
+      },
+      "rmse_per_mode_MPa": {
+        "bulk": 1.7613575458526611,
+        "uniaxial": 0.6163662075996399,
+        "biaxial": 0.9287367463111877,
+        "surface_shear": 1.1895637512207031
+      },
+      "held_zero": {
+        "frac_entries": 0.5416666666666666,
+        "rmse_MPa": 0.7216484546661377,
+        "max_abs_pred_MPa": 14.03145980834961,
+        "rmse_free_MPa": 1.589434266090393
+      }
+    },
+    "train": {
+      "t_min": 1,
+      "rmse_MPa": 0.9506862163543701,
+      "mae_MPa": 0.6161197423934937,
+      "max_abs_MPa": 32.269569396972656,
+      "rel_l2": 0.008800187148153782,
+      "rmse_per_comp_MPa": {
+        "s11": 1.0681684017181396,
+        "s22": 1.0744432210922241,
+        "s33": 1.0867643356323242,
+        "s12": 0.805575430393219,
+        "s13": 0.8045103549957275,
+        "s23": 0.8063310384750366
+      },
+      "rmse_per_mode_MPa": {
+        "bulk": 1.2360901832580566,
+        "uniaxial": 0.581730842590332,
+        "biaxial": 0.9015597105026245,
+        "surface_shear": 0.9675114750862122
+      },
+      "held_zero": {
+        "frac_entries": 0.5416666666666666,
+        "rmse_MPa": 0.6405237913131714,
+        "max_abs_pred_MPa": 20.19919776916504,
+        "rmse_free_MPa": 1.219455599784851
+      }
+    }
+  },
+  "env": {
+    "python": "3.9.25",
+    "torch": "2.8.0+cu128",
+    "numpy": "2.0.2",
+    "cuda": true,
+    "gpu": "NVIDIA L40S"
+  },
+  "pd_full": {
+    "eps_PD_MPa": 395.0,
+    "lambda_ref_MPa": 395000.0,
+    "kappa": 1000.0,
+    "all": {
+      "n": 59400,
+      "frac_neg": 0.0008754208754208755,
+      "frac_below_eps": 0.0026094276094276096,
+      "min_MPa": -1722.6363525390625,
+      "p1_MPa": 970.9812689208984,
+      "median_MPa": 5192.9609375,
+      "rms_violation_MPa": 24.44173240661621
+    },
+    "elastic": {
+      "n": 3657,
+      "frac_neg": 0.0,
+      "frac_below_eps": 0.0,
+      "min_MPa": 2682.60009765625,
+      "p1_MPa": 9118.8522265625,
+      "median_MPa": 57956.296875,
+      "rms_violation_MPa": 0.0
+    },
+    "plastic": {
+      "n": 55743,
+      "frac_neg": 0.0009328525554778179,
+      "frac_below_eps": 0.002780618194212726,
+      "min_MPa": -1722.6363525390625,
+      "p1_MPa": 948.632470703125,
+      "median_MPa": 4909.86962890625,
+      "rms_violation_MPa": 25.230741500854492
+    },
+    "elastic_anchor": {
+      "lambda_max_MPa": 381732.125,
+      "lambda_min_MPa": 70236.8671875,
+      "lambda_ref_rel_err": -0.03358955696202537
+    }
+  },
+  "pd_full_n_traj": 600
+}
