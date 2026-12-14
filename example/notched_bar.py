@@ -18,8 +18,8 @@ paths; --step-time 4 spreads the same history over a pseudo-time of 4, a quarter
 of the pace, in at least four times as many increments.
 
 Usage:
-    python notched_bar.py --run model --out examples
-    cd examples
+    python notched_bar.py --run model --out example
+    cd example
     export RNO_WEIGHTS_DIR=$PWD/../umat
     abaqus job=notched_rno user=../umat/rno_umat.f interactive
     abaqus job=notched_lc user=../umat/lc_umat.f interactive
@@ -196,7 +196,7 @@ def main():
     ap.add_argument(
         "--run", type=Path, default=Path("model"), help="folder with RUN.json"
     )
-    ap.add_argument("--out", type=Path, default=Path("examples"))
+    ap.add_argument("--out", type=Path, default=Path("example"))
     ap.add_argument(
         "--step-time", type=float, default=1.0, help="4 gives a quarter of the pace"
     )
